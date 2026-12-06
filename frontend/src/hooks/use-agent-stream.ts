@@ -5,7 +5,7 @@ import type { AgentSSEEvent, ChatItem, ToolTrace } from "@/lib/sse";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-function parseSSEBlock(block: string): AgentSSEEvent | null {
+export function parseSSEBlock(block: string): AgentSSEEvent | null {
   let event = "message";
   let dataLine = "";
   for (const line of block.split(/\r?\n/)) {
